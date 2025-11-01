@@ -1,0 +1,172 @@
+:root{
+    --primary-color:#e50914;
+    --primary-hover-color: #c11119 ;
+    --sec-color:#212529;
+    --color-white :#fff;
+}
+
+
+
+section{
+height: 100vh;
+border:2px solid #c11119;
+
+}
+
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      360deg,
+      rgba(0, 0, 0, 0.85) 3%,
+      rgba(0, 0, 0, 0.8465) 11.8%,
+      rgba(0, 0, 0, 0.8) 17.7%,
+      rgba(0, 0, 0, 0.7944) 23.3%,
+      rgba(0, 0, 0, 0.762) 43.4%,
+      rgba(0, 0, 0, 0.725) 51.5%,
+      rgba(0, 0, 0, 0.6856) 59.8%,
+      rgba(0, 0, 0, 0.6556) 67.6%,
+      rgba(0, 0, 0, 0.6356) 75.3%,
+      rgba(0, 0, 0, 0.6) 83.1%,
+      rgba(0, 0, 0, 0.6) 100%
+    ),
+    url("../image/Netflix_BG.jpg");
+  
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  filter: blur(3px);
+  z-index: -1;
+
+}
+
+
+
+
+
+.logo{
+    width: 150px;
+    display: inline-block;
+}
+
+.logo img {
+    width: 100%;
+}
+
+.nfx-pri-btn{
+    background-color: var(--primary-color) !important; 
+    color: var(--color-white) !important;
+
+}
+
+.nfx-sec-btn{
+  background-color: var(--sec-color);
+    color: var(--color-white) !important;
+
+}
+
+
+/* 
+.nfx-pri-btn :hover,
+.nfx-pri-btn :active,
+.nfx-pri-btn :focus{
+    background-color: var(--primary-hover-color);
+    color: var(--color-white);
+} */
+
+
+.nfx-pri-btn:is(:hover,:active,:focus){
+    background-color: var(--primary-hover-color);
+    color: var(--color-white);
+}
+
+
+.movieModal{
+position:fixed;  
+width: 60%;
+margin: 0  auto;
+left: 20%;
+top: 20%;
+display: none;
+}
+
+
+.backDrop{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: none;
+  /* background-color:orange; */
+  /* z-index: -1; */
+
+}
+
+
+.movieModal.active, .backDrop.active{
+  display: block;
+}
+
+
+
+.movieModal.active{
+  animation: slideDown 0.5s ease-in-out ;
+}
+
+
+.backDrop.active{
+  animation: fadeIn 0.3s ease-in-out ;
+  
+}
+
+
+.closeModal{
+  cursor: pointer;
+
+}
+
+
+
+
+
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+@keyframes fadeIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
